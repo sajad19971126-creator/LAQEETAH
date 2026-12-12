@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2f7d5b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="لكيته">
+<title>لكيته</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8F%A1%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+:root{--bg:#eef3ee;--card:#fff;--ink:#1c2b24;--mut:#5a6d63;--pri:#2f7d5b;--pi:#fff;--line:#d5e0d7;--gold:#8a5a00;--gbg:#fdecb8;--red:#b42318;--mbg:#e3eee6;--riv:#a8cfe0;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1814;--card:#15231e;--ink:#e4efe9;--mut:#94a99f;--pri:#5fcf9c;--pi:#06221a;--line:#243a31;--gold:#f5c44e;--gbg:#3a2d0a;--red:#ff8a7d;--mbg:#14261f;--riv:#25506a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1814;--card:#15231e;--ink:#e4efe9;--mut:#94a99f;--pri:#5fcf9c;--pi:#06221a;--line:#243a31;--gold:#f5c44e;--gbg:#3a2d0a;--red:#ff8a7d;--mbg:#14261f;--riv:#25506a;color-scheme:dark}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif}
+.top,.p{max-width:520px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:center;padding:14px 16px 4px}
+.logo{font-size:22px;font-weight:700;color:var(--pri)}
+.p{padding:8px 16px 96px}
+h2{font-size:20px;margin:14px 0 8px}h3{font-size:16px;margin:18px 0 6px}
+.m{color:var(--mut);margin:2px 0;font-size:13px}
+label{display:block;margin:10px 0;font-weight:600}
+input,select,textarea{display:block;width:100%;margin-top:4px;padding:11px 12px;font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:10px}
+input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--pri);outline-offset:1px}
+textarea{min-height:70px}
+button{font:inherit;cursor:pointer}
+.b{display:block;width:100%;margin:14px 0 8px;padding:13px;border:0;border-radius:10px;background:var(--pri);color:var(--pi);font-weight:700}
+.s{display:block;width:100%;margin:8px 0;padding:10px;border:1.5px solid var(--line);border-radius:10px;background:transparent;color:var(--ink)}
+.op{display:block;width:100%;margin:8px 0;padding:12px;text-align:start;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.op.on{border-color:var(--pri);box-shadow:inset 0 0 0 1px var(--pri);font-weight:700}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.g2>.op{text-align:center}
+.pre{display:flex;align-items:center;justify-content:center;margin-top:4px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);font-weight:700;direction:ltr}
+.ph{display:grid;grid-template-columns:84px 1fr;gap:8px}
+.ch{display:flex;gap:8px;overflow-x:auto;padding:6px 0 8px}
+.ch button{flex:none;padding:7px 14px;border:1.5px solid var(--line);border-radius:99px;background:var(--card);color:var(--ink)}
+.ch button.on{background:var(--pri);color:var(--pi);border-color:var(--pri)}
+.hero{padding:16px;margin:6px 0 4px;border-radius:14px;background:var(--pri);color:var(--pi);display:grid;gap:2px}.hero b{font-size:18px}.hero span{opacity:.85;font-size:13px}
+.c{display:flex;gap:12px;margin:10px 0;padding:10px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.c.sp{border-color:var(--gold)}
+.im{flex:none;width:96px;min-height:112px;display:grid;place-items:center;font-size:32px;border-radius:9px;background:repeating-linear-gradient(45deg,var(--pri) 0 6px,color-mix(in srgb,var(--pri) 80%,#fff) 6px 12px)}
+.b2{flex:1;min-width:0}
+.r{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pr{font-size:17px;font-weight:700}
+.tg{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px;font-weight:600;background:color-mix(in srgb,var(--pri) 14%,transparent);color:var(--pri)}
+.tg.g{background:var(--gbg);color:var(--gold)}
+.sm{padding:6px 12px;border:0;border-radius:8px;background:var(--pri);color:var(--pi);font-size:13px}
+.sm.x{background:transparent;color:var(--red);border:1.5px solid var(--red)}
+.up{display:block;padding:12px;border:1.5px dashed var(--pri);border-radius:10px;text-align:center;color:var(--pri);font-weight:700;cursor:pointer}.th{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.th div{position:relative}.th img{width:76px;height:76px;object-fit:cover;border-radius:8px;display:block}.th button{position:absolute;top:-6px;inset-inline-end:-6px;width:22px;height:22px;padding:0;border-radius:50%;border:0;background:var(--red);color:#fff;line-height:1}.im .tg{align-self:end;justify-self:start;margin:4px;background:var(--card)}
+.act{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.cl{padding:5px 12px;border:1.5px solid var(--pri);border-radius:8px;background:transparent;color:var(--pri);font-weight:600;text-decoration:none;font-size:14px}
+.cl.rp{border-color:var(--line);color:var(--mut);font-weight:400}
+.card{margin:10px 0;padding:12px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.st{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.st div{padding:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--mut);font-size:13px}
+.st b{display:block;font-size:22px;color:var(--ink)}
+.n{margin:8px 0;padding:10px 12px;border-radius:10px;background:var(--gbg);color:var(--gold);font-weight:600}
+.n.e{background:color-mix(in srgb,var(--red) 14%,transparent);color:var(--red)}
+.lg{padding:5px 12px;border:1.5px solid var(--line);border-radius:99px;background:transparent;color:var(--ink);font-weight:600}
+.mp{display:block;width:100%;aspect-ratio:1;border-radius:12px;border:1px solid var(--line);cursor:crosshair}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+nav button{flex:1;border:0;background:transparent;color:var(--mut);font-size:12px;padding:4px}
+nav button span{display:block;font-size:20px}
+nav button.on{color:var(--pri);font-weight:700}
+@supports not (background:color-mix(in srgb,red,blue)){.im{background:var(--pri)}.tg{background:var(--line)}.n.e{background:var(--gbg)}}
+html[dir=rtl] .th button{left:-6px}html[dir=ltr] .th button{right:-6px}
+
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px;margin:8px 0}.gal img{flex:none;width:100%;max-height:340px;object-fit:cover;border-radius:12px;scroll-snap-align:center;cursor:zoom-in}.gal0{display:grid;place-items:center;height:160px;font-size:64px;border-radius:12px;background:var(--card);border:1px solid var(--line);margin:8px 0}.c[data-a]{cursor:pointer}.kv{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line)}.kv:last-child{border:0}
+#pm{height:240px;border-radius:12px;border:1px solid var(--line);margin:6px 0;z-index:0}
+.leaflet-container{font:inherit}
+.im{position:relative;overflow:hidden}.im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.im .tg{position:relative;z-index:1}
+.lbx{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center}.lbx img{max-width:100%;max-height:80%;object-fit:contain}.lbc{display:flex;gap:18px;align-items:center;color:#fff;margin-top:14px}.lbc button{background:rgba(255,255,255,.2);border:0;color:#fff;font-size:24px;padding:4px 18px;border-radius:8px}</style>
+</head>
+<body>
+<div id="app" style="padding:24px;color:var(--ink)">جاري التحميل… Loading…</div>
+<script>window.onerror=function(m,s,l,c){var e=document.getElementById("app");if(e)e.innerHTML='<pre style="white-space:pre-wrap;padding:16px;direction:ltr">'+m+' @'+l+':'+c+'</pre>'}</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+const SB="https://akgqhtcqbaplfvesykgv.supabase.co",KEY="sb_publishable_KFkJbCD6F6tDSSn-fzL4BQ_hTsP62dF",DOM="@iq-phone.net",PUB=SB+"/storage/v1/object/public/ad-images/",THUMB=p=>p.replace(/\.jpg$/,"_t.jpg");
+const G=[["بغداد","Baghdad"],["البصرة","Basra"],["النجف","Najaf"],["الموصل","Mosul"],["أربيل","Erbil"],["كربلاء","Karbala"]];
+const PT=["house","apt","land","shop"],IC=["🏠","🏢","🌳","🏪"],DL=["sale","mortgage","rentM","rentD"],CATS=["re","car","phone","elec","home","other"],CI=["🏠","🚗","📱","💻","🛋️","📦"];
+const T={ar:{app:"لكيته",phone:"رقم الهاتف",next:"متابعة",acctype:"نوع الحساب",personal:"حساب شخصي",office:"حساب مكتب",oname:"اسم المكتب",home:"تصفح",post:"نشر",acc:"حسابي",admin:"المالك",all:"الكل",sale:"بيع",mortgage:"رهن",rentM:"إيجار شهري",rentD:"إيجار يومي",gov:"المدينة",anyg:"كل المدن",rooms:"عدد الغرف",anyr:"أي عدد",amin:"أقل مساحة م²",pmin:"أقل سعر (مليون د.ع)",pmax:"أعلى سعر (مليون د.ع)",usdn:"كل الخيارات اختيارية. الأسعار بالدينار العراقي.",mil:"مليون",bil:"مليار",hero:"بِع واشترِ كل شيء في العراق",nocom:"بدون عمولة",photos:"الصور",c_re:"عقارات",c_car:"سيارات",c_phone:"موبايلات",c_elec:"إلكترونيات",c_home:"أثاث ومنزل",c_other:"أخرى",new:"جديد",used:"مستعمل",itm:"اسم السلعة (إلزامي)",cond:"الحالة",year:"سنة الصنع (اختياري)",catl:"القسم",needt:"أدخل اسم السلعة",cities:"المدن وعدد الإعلانات",mine:"إعلاناتي",live:"منشور",paused:"متوقف",hid:"مخفي (بلاغات)",pause:"إيقاف",resume:"تفعيل",none2:"لم تنشر إعلانات بعد.",tapo:"اضغط على الإعلان لعرضه وتعديله",edit:"تعديل الإعلان",save:"حفظ التعديلات",saved:"تم حفظ التعديلات ✓",promo:"ترويج الإعلان",repromo:"إعادة الترويج",pickp:"اختر مدة الترويج",promoted:"تم ترويج الإعلان ✓",left:"متبقي",login:"دخول",reg:"حساب جديد",pw:"كلمة المرور",pw6:"6 أحرف على الأقل",forgot:"نسيت كلمة المرور؟",rct:"احفظ رمز الاسترجاع",rcn:"سيطلبه التطبيق إن نسيت كلمة المرور. دوّنه أو صوّر الشاشة الآن، فلن يظهر مرة أخرى.",rcode:"رمز الاسترجاع",newpw:"كلمة المرور الجديدة",doreset:"تغيير كلمة المرور",bad2:"رقم أو كلمة مرور غير صحيحة",bad3:"كلمة المرور 6 أحرف على الأقل",exists:"هذا الرقم مسجل مسبقاً",blockedm:"هذا الحساب موقوف",pwset:"تم تغيير كلمة المرور ✓",a_ov:"نظرة عامة",a_us:"المستخدمون",a_ad:"الإعلانات",a_rp:"البلاغات",a_pm:"المدفوعات",a_st:"الإعدادات",blocked:"موقوف",block:"إيقاف",unblock:"رفع الإيقاف",rpw:"كلمة مرور جديدة",tmpw:"كلمة المرور المؤقتة",dis:"تجاهل البلاغ",annl:"إعلان للجميع (يظهر أعلى الصفحة)",liml:"الحد اليومي للإعلانات لكل مستخدم",spp:"أسعار الترويج (د.ع)",svc:"حفظ الإعدادات",payt:"إجمالي المدفوعات",norep:"لا توجد بلاغات",devnote:"في النسخة الحقيقية تُفتح لوحة المطور بحساب خاص ورابط سري فقط.",d_sold:"تم البيع",d_rent:"تم التأجير",d_mort:"تم الرهن",reopen:"إعادة فتح الإعلان",doneh:"أتممت الصفقة مع الزبون؟",donen:"مبروك! لم يعد الإعلان يظهر للباحثين، لكنه بقي في حسابك ولم يُحذف. يمكنك إعادة فتحه متى شئت.",reopened:"أُعيد فتح الإعلان ✓",reopenf:"أعد فتح الإعلان أولاً",endp:"محاكاة انتهاء الترويج (تجريبي)",endedn:"انتهى الترويج. إعلانك ما زال منشوراً ولن يُحذف، ويمكنك إعادة ترويجه متى شئت.",search:"ابحث عن مدينة أو منطقة",addph:"إضافة صور من الاستوديو",phn:"أضف ما تشاء من الصور، وتُصغَّر تلقائياً",filters:"تصفية البحث",reset:"مسح الفلاتر",list:"قائمة",map:"خريطة",mapn:"خريطة توضيحية. النسخة الفعلية تستخدم خريطة حقيقية.",ptype:"نوع العقار",house:"بيت",apt:"شقة",land:"أرض",shop:"محل",hood:"الحي أو المنطقة",area:"المساحة م²",price:"السعر بالدينار العراقي (إلزامي)",contact:"رقم التواصل",wa:"متاح على واتساب",yes:"نعم",no:"لا",deal:"نوع الإعلان",pick:"حدد الموقع على الخريطة (اختياري) بالضغط عليها",pinned:"تم تحديد الموقع ✓",desc:"وصف إضافي",sp:"ترويج الإعلان",sph:"يظهر في الأعلى بشارة مميزة",none:"بدون ترويج (مجاني)",d:"أيام",iqd:"د.ع",publish:"نشر الإعلان",needp:"أدخل السعر",posted:"تم نشر الإعلان ✓",limit:"وصلت للحد اليومي (# إعلانات). حاول غداً.",verify:"توثيق الرقم عبر تيليغرام (اختياري)",ok:"موثّق",unv:"غير موثّق",spb:"مُروَّج",offb:"مكتب",call:"اتصال",wa2:"واتساب",rep:"إبلاغ",reported:"تم الإبلاغ، شكراً",noads:"لا توجد نتائج. جرّب تخفيف الفلاتر.",owner:"لوحة المطور (تجريبي)",ov:"عرض المالك",uv:"عرض المستخدم",out:"تسجيل الخروج",lang:"اللغة",ads:"الإعلانات",rev:"إيرادات الترويج (د.ع)",comm:"العمولة",del:"حذف",langs:"اللغات: العربية · English · الكردية قريباً",pay:"الدفع عبر كي كارد (تجريبي)",st:"الحالة",bad:"تحقق من البيانات",reps:"بلاغات",pm:"/ شهر",pd:"/ يوم",cancel:"رجوع",login:"سجّل رقمك لتنشر. التصفح مفتوح للجميع.",rm:"غرف",users:"المستخدمون"},
+en:{app:"Lakeeta",phone:"Phone number",next:"Continue",acctype:"Account type",personal:"Personal account",office:"Office account",oname:"Office name",home:"Browse",post:"Post",acc:"Account",admin:"Owner",all:"All",sale:"Sale",mortgage:"Mortgage",rentM:"Monthly rent",rentD:"Daily rent",gov:"City",anyg:"All cities",rooms:"Rooms",anyr:"Any",amin:"Min area m²",pmin:"Min price (M IQD)",pmax:"Max price (M IQD)",usdn:"All options are optional. Prices in Iraqi dinar.",mil:"M",bil:"B",hero:"Buy and sell anything in Iraq",nocom:"zero commission",photos:"Photos",c_re:"Real estate",c_car:"Cars",c_phone:"Phones",c_elec:"Electronics",c_home:"Home & furniture",c_other:"Other",new:"New",used:"Used",itm:"Item name (required)",cond:"Condition",year:"Year (optional)",catl:"Category",needt:"Enter the item name",cities:"Cities and ad counts",mine:"My ads",live:"Live",paused:"Paused",hid:"Hidden (reports)",pause:"Pause",resume:"Resume",none2:"You have not posted any ads yet.",tapo:"Tap an ad to view and edit it",edit:"Edit ad",save:"Save changes",saved:"Changes saved ✓",promo:"Promote ad",repromo:"Promote again",pickp:"Choose a promotion period",promoted:"Ad promoted ✓",left:"left",login:"Log in",reg:"New account",pw:"Password",pw6:"At least 6 characters",forgot:"Forgot password?",rct:"Save your recovery code",rcn:"The app asks for it if you forget your password. Write it down or take a screenshot now, it will not be shown again.",rcode:"Recovery code",newpw:"New password",doreset:"Change password",bad2:"Wrong number or password",bad3:"Password must be at least 6 characters",exists:"This number is already registered",blockedm:"This account is suspended",pwset:"Password changed ✓",a_ov:"Overview",a_us:"Users",a_ad:"Ads",a_rp:"Reports",a_pm:"Payments",a_st:"Settings",blocked:"Suspended",block:"Suspend",unblock:"Unsuspend",rpw:"New password",tmpw:"Temporary password",dis:"Dismiss report",annl:"Announcement for everyone (shown at top)",liml:"Daily ad limit per user",spp:"Promotion prices (IQD)",svc:"Save settings",payt:"Total payments",norep:"No reports",devnote:"In the real app the developer dashboard opens only with a special account and a secret link.",d_sold:"Sold",d_rent:"Rented",d_mort:"Mortgaged",reopen:"Reopen ad",doneh:"Deal completed with a customer?",donen:"Congratulations! The ad no longer shows to searchers, but it stays in your account and is not deleted. You can reopen it anytime.",reopened:"Ad reopened ✓",reopenf:"Reopen the ad first",endp:"Simulate promotion end (demo)",endedn:"Promotion ended. Your ad stays published and is not deleted. You can promote it again anytime.",search:"Search a city or area",addph:"Add photos from gallery",phn:"Add as many photos as you like, resized automatically",filters:"Filter search",reset:"Clear filters",list:"List",map:"Map",mapn:"Illustrative map. The real app uses a real map.",ptype:"Property type",house:"House",apt:"Apartment",land:"Land",shop:"Shop",hood:"Neighborhood",area:"Area m²",price:"Price in Iraqi dinar (required)",contact:"Contact number",wa:"Available on WhatsApp",yes:"Yes",no:"No",deal:"Listing type",pick:"Set the location on the map (optional) by tapping it",pinned:"Location set ✓",desc:"Extra details",sp:"Sponsor your ad",sph:"Shown on top with a featured badge",none:"No sponsoring (free)",d:"days",iqd:"IQD",publish:"Publish ad",needp:"Enter the price",posted:"Ad published ✓",limit:"You reached the daily limit (# ads). Try tomorrow.",verify:"Verify number via Telegram (optional)",ok:"Verified",unv:"Unverified",spb:"Sponsored",offb:"Office",call:"Call",wa2:"WhatsApp",rep:"Report",reported:"Reported, thank you",noads:"No results. Try fewer filters.",owner:"Developer dashboard (demo)",ov:"Owner view",uv:"User view",out:"Log out",lang:"Language",ads:"Ads",rev:"Sponsor revenue (IQD)",comm:"Commission",del:"Delete",langs:"Languages: العربية · English · Kurdish coming soon",pay:"Pay via Qi Card (demo)",st:"Status",bad:"Please check your input",reps:"reports",pm:"/ month",pd:"/ day",cancel:"Back",login:"Enter your number to post. Browsing is open to everyone.",rm:"rooms",users:"Users"}};
+
+Object.assign(T.ar,{mapn2:"اضغط على الخريطة لتحديد الموقع (اختياري)",tapo2:"يمكنك تعديل الإعلان أو إيقافه أو إتمام الصفقة أو حذفه.",more:"عرض المزيد",rpt:"إبلاغ عن الإعلان",r_fraud:"احتيال أو إعلان مشبوه",r_price:"السعر غير حقيقي",r_sold:"تم بيعه أو غير متوفر",r_bad:"محتوى غير لائق",r_dup:"إعلان مكرر",r_other:"سبب آخر",rnote:"تفاصيل إضافية (اختياري)",rsend:"إرسال البلاغ",rpick:"اختر نوع البلاغ",share:"مشاركة",copied:"تم نسخ رابط الإعلان",sellr:"الناشر",dated:"تاريخ النشر",yr2:"سنة الصنع",gone:"هذا الإعلان لم يعد متوفراً",dads:"حذف إعلاناته",backup:"تصدير نسخة احتياطية",backupn:"يُنزَّل ملف فيه كل الجداول. احفظه في مكان آمن كل أسبوع.",backupok:"تم تصدير النسخة",nopay:"لا توجد مدفوعات",net:"تعذر الاتصال. تحقق من الإنترنت.",confon:"التسجيل يتطلب إيقاف تأكيد البريد (Confirm email) في Supabase.",domerr:"رفض الخادم عنوان الدخول الداخلي. أخبر المطور.",wait:"جاري التنفيذ…",soon:"الترويج المدفوع ولوحة المطور تُضافان في المرحلة التالية.",forgotn:"استرجاع كلمة المرور يُضاف في المرحلة التالية.",dup:"تم الإبلاغ عن هذا الإعلان سابقاً",needlogin:"سجّل الدخول أولاً",loc:"الموقع",perr:"حدث خطأ"});
+Object.assign(T.en,{mapn2:"Tap the map to set the location (optional)",tapo2:"You can edit, pause, close the deal on, or delete your ad.",more:"Show more",rpt:"Report this ad",r_fraud:"Fraud or suspicious ad",r_price:"Price is not real",r_sold:"Already sold or unavailable",r_bad:"Inappropriate content",r_dup:"Duplicate ad",r_other:"Other reason",rnote:"Extra details (optional)",rsend:"Send report",rpick:"Choose the report type",share:"Share",copied:"Ad link copied",sellr:"Posted by",dated:"Posted on",yr2:"Year",gone:"This ad is no longer available",dads:"Delete their ads",backup:"Export backup",backupn:"Downloads a file with all tables. Keep it somewhere safe every week.",backupok:"Backup exported",nopay:"No payments",net:"Connection failed. Check your internet.",confon:"Sign-up needs Confirm email turned off in Supabase.",domerr:"The server rejected the internal login address. Tell the developer.",wait:"Working…",soon:"Paid promotion and the developer dashboard come in the next phase.",forgotn:"Password recovery comes in the next phase.",dup:"You already reported this ad",needlogin:"Log in first",loc:"Location",perr:"Something went wrong"});
+let S={lang:"ar",scr:"home",auth:null,me:null,ads:[],mine:[],f:{},deal:"all",cat:"all",busy:0,err:"",toast:"",imgs:[],pin:null,em:0,ty:"personal",fo:0,next:"post",cfg:{ann:"",lim:5,prices:{}},more:0,noview:0,lb:null,at:"ov",ac:-1,adm:{},det:null,rp:0,sy:0,rs:0,top:0,map:null,mk:null};
+let SES=null;try{SES=JSON.parse(localStorage.getItem("ses")||localStorage.getItem("ses2")||"null")}catch(e){}
+const $=s=>document.querySelector(s),t=k=>T[S.lang][k]||k,fmt=n=>Number(n).toLocaleString("en-US"),gn=i=>G[i][S.lang=="ar"?0:1];
+const pstr=n=>n>=1e9?fmt(+(n/1e9).toFixed(1))+" "+t("bil"):n>=1e6?fmt(+(n/1e6).toFixed(1))+" "+t("mil"):fmt(n);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const norm=x=>x.replace(/\D/g,"").replace(/^964/,"0"),waLink=p=>"https://wa.me/964"+p.replace(/\D/g,"").replace(/^0/,"");
+const cat=a=>a.cat||"re",ico=a=>cat(a)=="re"?IC[PT.indexOf(a.pt)]:CI[CATS.indexOf(a.cat)];
+const dl=a=>cat(a)=="re"&&a.deal=="mortgage"?t("d_mort"):cat(a)=="re"&&(a.deal=="rentM"||a.deal=="rentD")?t("d_rent"):t("d_sold");
+const spec=a=>cat(a)=="re"?`<div><span class="tg">${t(a.deal)}</span> ${t(a.pt)}${a.rooms?" · "+a.rooms+" "+t("rm"):""}${a.area?" · "+a.area+" m²":""}</div>`:`<div><b>${esc(a.title)}</b></div><div><span class="tg">${t(a.cond||"used")}</span> <span class="tg">${t("c_"+a.cat)}</span>${a.year?" · "+a.year:""}</div>`;
+const inp=(id,lb,ty="text",ph="",rf="",d="")=>`<label>${lb}<input id="${id}" type="${ty}" value="${esc(S.f[id]!=null?S.f[id]:d)}" placeholder="${ph}"${rf?' data-rf="1"':""}></label>`;
+const sel=(id,lb,o,rf)=>`<label>${lb}<select id="${id}"${rf?' data-rf="1"':""}>${o.map((x,i)=>`<option value="${i}"${(S.f[id]||0)==i?" selected":""}>${x}</option>`).join("")}</select></label>`;
+const lg=()=>`<button class="lg" data-a="lang">${S.lang=="ar"?"EN":"عربي"}</button>`;
+const hdr=()=>`<div class="top"><div class="logo">${t("app")}</div>${lg()}</div>`;
+const note=()=>(S.err?`<div class="n e">${S.err}</div>`:"")+(S.toast?`<div class="n">${S.toast}</div>`:"")+(S.busy?`<div class="n">${t("wait")}</div>`:"");
+const phIn=()=>`<label>${t("phone")}<div class="ph"><span class="pre">+964</span><input id="ph" type="tel" value="${esc(S.f.ph||"")}" placeholder="07xx xxx xxxx" style="direction:ltr;text-align:start"></div></label>`;
+
+/* ---------- الاتصال بـ Supabase ---------- */
+async function api(path,o={}){const h=Object.assign({apikey:KEY},o.h||{});if(!o.raw)h["Content-Type"]="application/json";if(SES&&!o.anon)h.Authorization="Bearer "+SES.access_token;
+ let r;try{r=await fetch(SB+path,{method:o.m||"GET",headers:h,body:o.b})}catch(e){throw{msg:"net"}}
+ if(r.status==401&&SES&&!o.retry){await refresh();return api(path,Object.assign({},o,{retry:1}))}
+ const x=await r.text();let j=null;try{j=JSON.parse(x)}catch(e){}
+ if(!r.ok)throw{status:r.status,msg:(j&&(j.msg||j.message||j.error_description||j.error_code||j.error))||x};
+ if(o.full)return{j,range:r.headers.get("content-range")};
+ return j}
+function keep(j){SES={access_token:j.access_token,refresh_token:j.refresh_token,uid:j.user.id,exp:j.expires_at||Math.floor(Date.now()/1000)+(j.expires_in||3600)};const x=JSON.stringify(SES);try{localStorage.setItem("ses",x);localStorage.setItem("ses2",x)}catch(e){}}
+let RF=null;
+function refresh(){if(RF)return RF;RF=(async()=>{try{keep(await api("/auth/v1/token?grant_type=refresh_token",{m:"POST",anon:1,retry:1,b:JSON.stringify({refresh_token:SES.refresh_token})}))}finally{RF=null}})();return RF}
+const dead=x=>x&&(x.status==400||x.status==401||x.status==403)&&/refresh|jwt|invalid|not found|expired|session/i.test(String(x.msg));
+async function ensure(){if(!SES)return false;if(SES.exp-Math.floor(Date.now()/1000)<120){try{await refresh()}catch(x){if(dead(x)){out();return false}throw x}}return true}
+async function revive(){try{if(SES&&await ensure()&&!S.me){await me();R()}}catch(e){}}
+async function signUp(ph,pw,name,ty){const j=await api("/auth/v1/signup",{m:"POST",anon:1,b:JSON.stringify({email:ph+DOM,password:pw,data:{name,account_type:ty}})});if(!j||!j.access_token)throw{msg:"confon"};keep(j)}
+async function signIn(ph,pw){keep(await api("/auth/v1/token?grant_type=password",{m:"POST",anon:1,b:JSON.stringify({email:ph+DOM,password:pw})}))}
+function out(){SES=null;try{localStorage.removeItem("ses");localStorage.removeItem("ses2");localStorage.removeItem("prof")}catch(e){}S.me=null;S.mine=[];S.adm={};S.lb=null;S.scr="home"}
+async function me(){const r=await api("/rest/v1/profiles?id=eq."+SES.uid+"&select=*");S.me=r[0]||null;if(S.me&&S.me.blocked){out();throw{msg:"account_blocked"}}if(S.me)try{localStorage.setItem("prof",JSON.stringify(S.me))}catch(e){}}
+const ad=r=>({id:r.id,cat:r.category,deal:r.deal,pt:r.ptype||"house",gov:r.city,hood:r.hood,rooms:r.rooms,area:+r.area,price:+r.price,ph:r.contact_phone,wa:r.whatsapp,title:r.title,cond:r.cond,year:r.year,desc:r.description,paths:r.images||[],imgs:(r.images||[]).map(p=>PUB+p),ths:(r.images||[]).map(p=>PUB+THUMB(p)),name:r.owner_name,by:r.owner_type,sp:r.promoted_until&&new Date(r.promoted_until)>new Date()?1:0,off:r.status=="paused",done:r.status=="done",rep:r.report_count,lat:r.lat,lng:r.lng,own:r.owner,at:r.created_at,i:0});
+async function load(more){const f=S.f,q=[];if(S.cat!="all")q.push("category=eq."+S.cat);if(S.cat=="re"&&S.deal!="all")q.push("deal=eq."+S.deal);if(f.fg)q.push("city=eq."+(f.fg-1));
+ if(S.cat=="re"&&f.fr)q.push("rooms=gte."+f.fr);if(S.cat=="re"&&f.famin)q.push("area=gte."+f.famin);if(S.cat!="re"&&f.fc)q.push("cond=eq."+f.fc);
+ if(f.fpmin)q.push("price=gte."+Math.round(f.fpmin*1e6));if(f.fpmax)q.push("price=lte."+Math.round(f.fpmax*1e6));
+ if(f.fq&&f.fq.trim()){const s=encodeURIComponent("*"+f.fq.trim().replace(/[,()*]/g,"")+"*");q.push("or=(title.ilike."+s+",hood.ilike."+s+")")}
+ q.push(S.noview?"order=created_at.desc":"order=promo_rank.desc,created_at.desc","limit=20","offset="+(more?S.ads.length:0));
+ let rows;try{rows=await api((S.noview?"/rest/v1/ads":"/rest/v1/ads_feed")+"?select=*&"+q.join("&"))}catch(x){if(!S.noview&&(x.status==404||/PGRST205|ads_feed/.test(String(x.msg)))){S.noview=1;return load(more)}throw x}
+ rows=rows.map(ad);if(S.noview)rows.sort((a,b)=>b.sp-a.sp);S.ads=more?S.ads.concat(rows):rows;S.more=rows.length==20}
+async function loadMine(){if(!S.me)return;S.mine=(await api("/rest/v1/ads?select=*&owner=eq."+S.me.id+"&order=created_at.desc")).map(ad)}
+async function cfg(){try{(await api("/rest/v1/settings?select=*")).forEach(x=>{if(x.key=="announcement")S.cfg.ann=x.value||"";if(x.key=="daily_limit")S.cfg.lim=+x.value||5;if(x.key=="promo_prices")S.cfg.prices=x.value})}catch(e){}}
+function mkBlob(src,max,q){return new Promise((ok,no)=>{const im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);c.toBlob(b=>b?ok(b):no({msg:"img"}),"image/jpeg",q)};im.onerror=()=>no({msg:"img"});im.src=src})}
+async function upImg(s,i){if(!s.startsWith("data:"))return s.replace(PUB,"");const stem=S.me.id+"/"+Date.now()+"-"+i,big=await(await fetch(s)).blob(),th=await mkBlob(s,320,.65);
+ await api("/storage/v1/object/ad-images/"+stem+".jpg",{m:"POST",raw:1,h:{"Content-Type":"image/jpeg"},b:big});
+ await api("/storage/v1/object/ad-images/"+stem+"_t.jpg",{m:"POST",raw:1,h:{"Content-Type":"image/jpeg"},b:th});return stem+".jpg"}
+async function rmImgs(paths){if(!paths||!paths.length)return;const all=[];paths.forEach(p=>{all.push(p,THUMB(p))});try{await api("/storage/v1/object/ad-images",{m:"DELETE",b:JSON.stringify({prefixes:all})})}catch(e){}}
+function body(paths){const f=S.f,c=CATS[f.pc||0],re=c=="re";return{category:c,deal:re?DL[f.pd||0]:"sale",ptype:re?PT[f.pt||0]:null,title:(f.title||"").trim(),cond:re?null:["used","new"][f.cd||0],year:+f.yr||null,city:+(f.pg||0),hood:f.hood||"",rooms:re?+f.rm||0:0,area:re?+f.area||0:0,price:+f.price,contact_phone:f.cp||S.me.phone,whatsapp:(f.wa||0)==0,lat:S.pin?S.pin.lat:null,lng:S.pin?S.pin.lng:null,description:f.desc||"",images:paths}}
+function errMsg(x){const m=String(x&&x.msg||x||""),L=S.cfg.lim;if(Object.values(T[S.lang]).includes(m))return m;
+ if(m=="net"||/Failed to fetch/i.test(m))return t("net");if(m=="confon")return t("confon");if(/daily_limit/.test(m))return t("limit").replace("#",L);if(/account_blocked/.test(m))return t("blockedm");
+ if(/invalid login|invalid_credentials/i.test(m))return t("bad2");if(/already registered|user_already_exists/i.test(m))return t("exists");if(/email_address_invalid/i.test(m))return t("domerr");
+ if(/weak_password|at least 6/i.test(m))return t("bad3");if(x&&x.status==409)return t("dup");return t("perr")+": "+m}
+
+/* ---------- الواجهات ---------- */
+function authV(){const a=S.auth,h=hdr()+`<div class="p">${note()}`;
+ if(a=="forgot")return h+`<button class="s" data-a="gologin">← ${t("cancel")}</button><h2>${t("forgot")}</h2><p class="m">${t("forgotn")}</p></div>`;
+ const tabs=`<button class="s" data-a="cancel">← ${t("cancel")}</button><div class="g2"><button class="op ${a=="login"?"on":""}" data-a="gologin">${t("login")}</button><button class="op ${a=="reg"?"on":""}" data-a="goreg">${t("reg")}</button></div>`;
+ if(a=="login")return h+tabs+phIn()+inp("pw",t("pw"),"password")+`<button class="b" data-a="login">${t("login")}</button><button class="s" data-a="goforgot">${t("forgot")}</button></div>`;
+ return h+tabs+`<div class="g2">${["personal","office"].map(x=>`<button class="op ${S.ty==x?"on":""}" data-a="ty" data-v="${x}">${x=="personal"?"👤":"🏢"}<br>${t(x)}</button>`).join("")}</div>${S.ty=="office"?inp("on",t("oname")):""}`+phIn()+inp("pw",t("pw"),"password")+`<p class="m">${t("pw6")}</p><button class="b" data-a="reg">${t("reg")}</button></div>`}
+function card(a){const u=a.deal=="rentM"?" "+t("pm"):a.deal=="rentD"?" "+t("pd"):"",im=a.imgs.length;
+ return `<div class="c${a.sp?" sp":""}" data-a="open" data-v="${a.id}"><div class="im">${im?`<img loading="lazy" decoding="async" src="${a.ths[a.i||0]}" data-f="${a.imgs[a.i||0]}" onerror="this.onerror=null;this.src=this.dataset.f" alt="">`+(im>1?`<span class="tg">${im} 📷</span>`:""):ico(a)}</div><div class="b2"><div class="r"><span class="pr">${pstr(a.price)} ${t("iqd")}<small class="m">${u}</small></span>${a.sp?`<span class="tg g">★ ${t("spb")}</span>`:""}</div>${spec(a)}<div class="m">${gn(a.gov)}${a.hood?" · "+esc(a.hood):""} · ${esc(a.name)}${a.by=="office"?" · "+t("offb"):""}</div><div class="act"><a class="cl" href="tel:${esc(a.ph)}">📞 ${t("call")}</a>${a.wa?`<a class="cl" href="${waLink(a.ph)}" target="_blank" rel="noopener">💬 ${t("wa2")}</a>`:""}${a.lat!=null?`<a class="cl" href="https://www.openstreetmap.org/?mlat=${a.lat}&mlon=${a.lng}#map=16/${a.lat}/${a.lng}" target="_blank" rel="noopener">📍</a>`:""}</div></div></div>`}
+function home(){const f=S.f;
+ let h=`<div class="hero"><b>${t("hero")}</b><span>${t("nocom")}</span></div>${S.cfg.ann?`<div class="n">${esc(S.cfg.ann)}</div>`:""}${inp("fq",t("search"),"search","",1)}<div class="ch">${["all",...CATS].map(c=>`<button class="${S.cat==c?"on":""}" data-a="cat" data-v="${c}">${c=="all"?t("all"):CI[CATS.indexOf(c)]+" "+t("c_"+c)}</button>`).join("")}</div><div class="ch">${[["",t("anyg")]].concat(G.map((g,i)=>[String(i+1),gn(i)])).map(c=>`<button class="${(f.fg||"")==c[0]?"on":""}" data-a="city" data-v="${c[0]}">${c[0]?"📍 ":""}${c[1]}</button>`).join("")}</div>`;
+ if(S.cat=="re")h+=`<div class="ch">${["all",...DL].map(m=>`<button class="${S.deal==m?"on":""}" data-a="deal" data-v="${m}">${t(m)}</button>`).join("")}</div>`;
+ h+=`<button class="s" data-a="fo">⚙ ${t("filters")}</button>`;
+ if(S.fo)h+=`<div class="card"><p class="m">${t("usdn")}</p>${S.cat=="re"?`<label>${t("rooms")}<select id="fr" data-rf="1"><option value="">${t("anyr")}</option>${[1,2,3,4,5].map(n=>`<option value="${n}"${f.fr==n?" selected":""}>${n}${n==5?"+":""}</option>`).join("")}</select></label>`+inp("famin",t("amin"),"number","",1):`<label>${t("cond")}<select id="fc" data-rf="1"><option value="">${t("anyr")}</option><option value="new"${f.fc=="new"?" selected":""}>${t("new")}</option><option value="used"${f.fc=="used"?" selected":""}>${t("used")}</option></select></label>`}<div class="g2">${inp("fpmin",t("pmin"),"number","",1)}${inp("fpmax",t("pmax"),"number","",1)}</div><button class="s" data-a="reset">${t("reset")}</button></div>`;
+ return h+(S.ads.map(card).join("")||`<p class="m">${t("noads")}</p>`)+(S.more?`<button class="s" data-a="more">${t("more")}</button>`:"")}
+function photoBox(){return `<h3>${t("photos")}</h3><label class="up">📷 ${t("addph")}<input id="pics" type="file" accept="image/*" multiple hidden></label><div class="th">${S.imgs.map((s,i)=>`<div><img src="${s}" alt=""><button data-a="rmimg" data-v="${i}">×</button></div>`).join("")}</div><p class="m">${S.imgs.length} 📷 · ${t("phn")}</p>`}
+function addPics(fl){Array.from(fl).forEach(file=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);S.imgs.push(c.toDataURL("image/jpeg",.72));R()};im.src=r.result};r.readAsDataURL(file)})}
+function fields(){const c=CATS[S.f.pc||0],re=c=="re";
+ return (S.em?"":sel("pc",t("catl"),CATS.map(x=>t("c_"+x)),1))+(re?sel("pd",t("deal"),DL.map(x=>t(x)))+sel("pt",t("ptype"),PT.map(x=>t(x))):inp("title",t("itm"))+sel("cd",t("cond"),[t("used"),t("new")])+(c=="car"?inp("yr",t("year"),"number"):""))+sel("pg",t("gov"),G.map((g,i)=>gn(i)))+inp("hood",t("hood"))+(re?`<div class="g2">${inp("rm",t("rooms"),"number")}${inp("area",t("area"),"number")}</div>`:"")+inp("price",t("price"),"number")+`<div class="g2">${inp("cp",t("contact"),"tel","","",S.me.phone||"")}${sel("wa",t("wa"),[t("yes"),t("no")])}</div><label>${t("pick")}</label><div id="pm"></div><p class="m" id="pinn">${S.pin?t("pinned"):t("mapn2")}</p><label>${t("desc")}<textarea id="desc">${esc(S.f.desc||"")}</textarea></label>`}
+function post(){return photoBox()+fields()+`<p class="m">${t("soon")}</p><button class="b" data-a="pub">${t("publish")}</button>`}
+const mc=a=>`<div class="card"><div class="r"><b>${pstr(a.price)} ${t("iqd")}</b><span class="tg${a.off||a.done||a.rep>=3?" g":""}">${a.done?"✓ "+dl(a):a.off?t("paused"):a.rep>=3?t("hid"):t("live")}</span></div>${a.imgs.length?`<img loading="lazy" src="${a.ths[0]}" data-f="${a.imgs[0]}" onerror="this.onerror=null;this.src=this.dataset.f" alt="" style="width:100%;max-height:150px;object-fit:cover;border-radius:8px;margin:6px 0">`:""}<div class="m">${cat(a)=="re"?t(a.deal)+" · "+t(a.pt):esc(a.title)} · ${gn(a.gov)}${a.hood?" · "+esc(a.hood):""}</div><div class="act"><button class="cl" data-a="edit" data-v="${a.id}">✎ ${t("edit")}</button><button class="cl" data-a="tog" data-v="${a.id}">${a.off?t("resume"):t("pause")}</button><button class="cl" data-a="${a.done?"reopen":"done"}" data-v="${a.id}">${a.done?"↺ "+t("reopen"):"✓ "+dl(a)}</button><button class="cl rp" data-a="del" data-v="${a.id}">${t("del")}</button></div></div>`;
+function acc(){const u=S.me;
+ if(S.em)return `<button class="s" data-a="edback">← ${t("cancel")}</button><h3>${t("edit")}</h3>`+photoBox()+fields()+`<button class="b" data-a="save">${t("save")}</button>`;
+ return `<div class="card"><h3 style="margin-top:0">${esc(u.name)}</h3><p class="m">${u.account_type=="office"?t("office"):t("personal")} · ${esc(u.phone)}</p></div><h3>${t("mine")} (${S.mine.length})</h3>`+(S.mine.length?`<p class="m">${t("tapo2")}</p>`:"")+(S.mine.map(mc).join("")||`<p class="m">${t("none2")}</p><button class="s" data-a="tab" data-v="post">${t("post")}</button>`)+`<div class="card"><b>${t("lang")}</b><p class="m">${t("langs")}</p></div><button class="s" data-a="out">${t("out")}</button>`}
+const REASONS=["fraud","price","sold","bad","dup","other"];
+function detV(){const a=S.det,im=a.imgs.length;
+ if(S.rp)return `<button class="s" data-a="rpx">← ${t("cancel")}</button><h3>${t("rpt")}</h3><p class="m">${a.title?esc(a.title):t(a.pt)} · ${pstr(a.price)} ${t("iqd")}</p>`+REASONS.map(x=>`<button class="op ${S.f.rr==x?"on":""}" data-a="rr" data-v="${x}">${t("r_"+x)}</button>`).join("")+`<label>${t("rnote")}<textarea id="rnote">${esc(S.f.rnote||"")}</textarea></label><button class="b" data-a="rsend">${t("rsend")}</button>`;
+ const u=a.deal=="rentM"?" "+t("pm"):a.deal=="rentD"?" "+t("pd"):"",re=cat(a)=="re",kv=(k,v)=>v?`<div class="kv"><span class="m">${k}</span><b>${v}</b></div>`:"";
+ const rows=(re?kv(t("deal"),t(a.deal))+kv(t("ptype"),t(a.pt))+kv(t("rooms"),a.rooms||"")+kv(t("area"),a.area||""):kv(t("catl"),t("c_"+a.cat))+kv(t("cond"),t(a.cond||"used"))+kv(t("yr2"),a.year||""))+kv(t("gov"),gn(a.gov))+kv(t("hood"),esc(a.hood))+kv(t("sellr"),esc(a.name)+(a.by=="office"?" · "+t("offb"):""))+kv(t("dated"),a.at?new Date(a.at).toLocaleDateString("en-GB"):"");
+ return `<button class="s" data-a="dclose">← ${t("cancel")}</button>`+(im?`<div class="gal">${a.imgs.map((s,i)=>`<img ${i?'loading="lazy" ':""}src="${s}" alt="" data-a="lbi" data-v="${i}">`).join("")}</div>${im>1?`<p class="m">${im} 📷</p>`:""}`:`<div class="gal0">${ico(a)}</div>`)+`<div class="r"><span class="pr" style="font-size:22px">${pstr(a.price)} ${t("iqd")}<small class="m">${u}</small></span>${a.sp?`<span class="tg g">★ ${t("spb")}</span>`:""}</div><div class="card">${rows}</div>`+(a.desc?`<div class="card"><b>${t("desc")}</b><p style="white-space:pre-wrap;margin:6px 0 0">${esc(a.desc)}</p></div>`:"")+`<div class="act"><a class="cl" href="tel:${esc(a.ph)}">📞 ${t("call")}</a>${a.wa?`<a class="cl" href="${waLink(a.ph)}" target="_blank" rel="noopener">💬 ${t("wa2")}</a>`:""}${a.lat!=null?`<a class="cl" href="https://www.openstreetmap.org/?mlat=${a.lat}&mlon=${a.lng}#map=16/${a.lat}/${a.lng}" target="_blank" rel="noopener">📍 ${t("loc")}</a>`:""}<button class="cl" data-a="share">↗ ${t("share")}</button></div><button class="s" data-a="rpt" style="margin-top:14px">⚑ ${t("rpt")}</button>`}
+async function openAd(id,first){let a=S.ads.concat(S.mine).find(z=>z.id==id);if(!a){const r=await api("/rest/v1/ads?select=*&id=eq."+id);if(!r.length)throw{msg:t("gone")};a=ad(r[0])}
+ S.det=a;S.rp=0;S.sy=window.scrollY||0;S.top=1;if(!first){try{history.pushState({d:1},"","#ad-"+id)}catch(e){}}}
+async function sendReport(id,reason,note){const b={ad_id:id,reporter:S.me.id,reason,note:note||null},post=()=>api("/rest/v1/reports",{m:"POST",h:{Prefer:"return=minimal"},b:JSON.stringify(b)});
+ try{await post()}catch(x){if(x&&(x.status==400||x.status==404)&&/reason|note|column/i.test(String(x.msg))){delete b.reason;delete b.note;await post()}else throw x}}
+const rsn=a=>{const r=(S.adm.rs||{})[a.id]||[];if(!r.length)return"";const c={};r.forEach(x=>{const k=x.reason||"other";c[k]=(c[k]||0)+1});return `<div class="m">⚑ ${Object.keys(c).map(k=>t("r_"+k)+" ×"+c[k]).join(" · ")}</div>`+r.filter(x=>x.note).slice(0,3).map(x=>`<div class="m">“${esc(x.note)}”</div>`).join("")};
+const admc=a=>`<div class="card"><div>${cat(a)=="re"?t(a.deal)+" · "+t(a.pt):esc(a.title)} · ${pstr(a.price)}<div class="m">${esc(a.name)} · ${gn(a.gov)} · ${t("reps")}: ${a.rep}${a.off?" · "+t("paused"):""}${a.done?" · "+dl(a):""}</div>${rsn(a)}</div><div class="act">${a.rep>0?`<button class="cl" data-a="adis" data-v="${a.id}">${t("dis")}</button>`:""}<button class="cl" data-a="atog" data-v="${a.id}">${a.off?t("resume"):t("pause")}</button><button class="cl rp" data-a="adel" data-v="${a.id}">${t("del")}</button></div></div>`;
+const num=v=>v==null?"…":fmt(v);
+function admin(){const A=S.adm||{},nav=`<div class="ch">${["ov","us","ad","rp","pm","st"].map(x=>`<button class="${S.at==x?"on":""}" data-a="at" data-v="${x}">${t("a_"+x)}</button>`).join("")}</div>`;
+ if(S.at=="us")return nav+(A.users||[]).map(u=>`<div class="card"><div class="r"><b>${esc(u.name)}</b><span class="tg${u.blocked?" g":""}">${u.blocked?t("blocked"):u.role=="admin"?t("admin"):t(u.account_type)}</span></div><div class="m">${esc(u.phone)} · ${(A.cnt||{})[u.id]||0} ${t("ads")}</div>${u.role=="admin"?"":`<div class="act"><button class="cl" data-a="blk" data-v="${u.id}">${u.blocked?t("unblock"):t("block")}</button><button class="cl rp" data-a="dads" data-v="${u.id}">${t("dads")}</button></div>`}</div>`).join("");
+ if(S.at=="ad"){if(S.ac<0)return nav+`<h3>${t("cities")}</h3>`+(A.cities||[]).map((c,i)=>`<button class="op r" data-a="ac" data-v="${i}"><span>📍 ${gn(i)}</span><span class="tg${c.r?" g":""}">${c.n} ${t("ads")}${c.r?" · ⚠":""}</span></button>`).join("");
+  return nav+`<button class="s" data-a="ac" data-v="-1">← ${t("anyg")}</button><h3>📍 ${gn(S.ac)}</h3>`+(A.list||[]).map(admc).join("")}
+ if(S.at=="rp")return nav+((A.list||[]).map(admc).join("")||`<p class="m">${t("norep")}</p>`);
+ if(S.at=="pm")return nav+((A.pays||[]).map(x=>`<div class="card r"><div><b>${fmt(x.amount)} ${t("iqd")}</b><div class="m">${esc(x.status)} · ${x.days} ${t("d")}</div></div><span class="m">${esc((x.created_at||"").slice(0,10))}</span></div>`).join("")||`<p class="m">${t("nopay")}</p>`);
+ if(S.at=="st"){const P=S.cfg.prices||{};return nav+`<h3>${t("spp")}</h3>`+[3,7,14].map(d=>inp("p"+d,d+" "+t("d"),"number","","",P[d]||"")).join("")+inp("lim",t("liml"),"number","","",S.cfg.lim)+inp("ann",t("annl"),"text","","",S.cfg.ann)+`<button class="b" data-a="svcfg">${t("svc")}</button><h3>${t("backup")}</h3><p class="m">${t("backupn")}</p><button class="s" data-a="backup">⬇ ${t("backup")}</button>`}
+ return nav+`<div class="st"><div><b>${num(A.users)}</b>${t("users")}</div><div><b>${num(A.active)} / ${num(A.ads)}</b>${t("ads")}</div><div><b>${num(A.rep)}</b>${t("reps")}</div><div><b>${num(A.rev)}</b>${t("rev")}</div></div><p class="m">${t("comm")}: 0%</p>`}
+async function cnt(path){const r=await api(path,{full:1,h:{Prefer:"count=exact",Range:"0-0","Range-Unit":"items"}});const m=/\/(\d+)$/.exec(r.range||"");return m?+m[1]:0}
+async function allRows(path){let out=[],o=0;for(;;){const r=await api(path+"&limit=1000&offset="+o);out=out.concat(r);if(r.length<1000)break;o+=1000}return out}
+async function loadAdmin(){const A={};S.adm=A;
+ if(S.at=="ov"){A.users=await cnt("/rest/v1/profiles?select=id");A.ads=await cnt("/rest/v1/ads?select=id");A.active=await cnt("/rest/v1/ads?select=id&status=eq.active");A.rep=await cnt("/rest/v1/ads?select=id&report_count=gt.0");A.rev=(await api("/rest/v1/payments?select=amount&status=eq.paid&limit=1000")).reduce((s,x)=>s+(+x.amount||0),0)}
+ else if(S.at=="us"){A.users=await api("/rest/v1/profiles?select=*&order=created_at.desc&limit=200");const c={};(await allRows("/rest/v1/ads?select=owner&order=id")).forEach(x=>c[x.owner]=(c[x.owner]||0)+1);A.cnt=c}
+ else if(S.at=="ad"){if(S.ac<0){const c=G.map(()=>({n:0,r:0}));(await allRows("/rest/v1/ads?select=city,report_count&order=id")).forEach(x=>{if(c[x.city]){c[x.city].n++;if(x.report_count>0)c[x.city].r++}});A.cities=c}else A.list=(await api("/rest/v1/ads?select=*&city=eq."+S.ac+"&order=created_at.desc&limit=100")).map(ad)}
+ else if(S.at=="rp"){A.list=(await api("/rest/v1/ads?select=*&report_count=gt.0&order=report_count.desc&limit=100")).map(ad);A.rs={};if(A.list.length){let rows=[];try{rows=await api("/rest/v1/reports?select=ad_id,reason,note&ad_id=in.("+A.list.map(a=>a.id).join(",")+")")}catch(e){try{rows=await api("/rest/v1/reports?select=ad_id&ad_id=in.("+A.list.map(a=>a.id).join(",")+")")}catch(e2){}}rows.forEach(r=>{(A.rs[r.ad_id]=A.rs[r.ad_id]||[]).push(r)})}}
+ else if(S.at=="pm")A.pays=await api("/rest/v1/payments?select=*&order=created_at.desc&limit=100")}
+function shell(){const tb=[["home","🏠",t("home")],["post","➕",t("post")],["acc","👤",t("acc")]];if(S.me&&S.me.role=="admin")tb.push(["admin","🛡️",t("admin")]);
+ const body=S.det?detV():{home,post,acc,admin}[S.scr]();
+ return hdr()+`<div class="p">${note()}${body}</div>${S.lb?`<div class="lbx" data-a="lbx"><img src="${S.lb.u[S.lb.i]}" alt=""><div class="lbc"><button data-a="lbp">‹</button><span>${S.lb.i+1}/${S.lb.u.length}</span><button data-a="lbn">›</button></div></div>`:""}<nav>${tb.map(x=>`<button class="${S.scr==x[0]?"on":""}" data-a="tab" data-v="${x[0]}"><span>${x[1]}</span>${x[2]}</button>`).join("")}</nav>`}
+function initMap(){const el=document.getElementById("pm");if(!el||!window.L){S.map=null;return}if(S.map){try{S.map.remove()}catch(e){}S.map=null;S.mk=null}
+ const c=S.pin||{lat:33.3152,lng:44.3661};S.map=L.map(el).setView([c.lat,c.lng],S.pin?15:11);L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(S.map);
+ if(S.pin)S.mk=L.marker([S.pin.lat,S.pin.lng]).addTo(S.map);
+ S.map.on("click",e=>{S.pin={lat:+e.latlng.lat.toFixed(6),lng:+e.latlng.lng.toFixed(6)};if(S.mk)S.mk.setLatLng(e.latlng);else S.mk=L.marker(e.latlng).addTo(S.map);const n=document.getElementById("pinn");if(n)n.textContent=t("pinned")})}
+function R(){document.documentElement.lang=S.lang;document.documentElement.dir=S.lang=="ar"?"rtl":"ltr";$("#app").innerHTML=S.auth?authV():shell();initMap();if(window.scrollTo){if(S.rs){window.scrollTo(0,S.sy||0);S.rs=0}else if(S.top){window.scrollTo(0,0);S.top=0}}}
+
+/* ---------- الإجراءات ---------- */
+const LONG=["login","reg","pub","save","tog","done","reopen","del","rep","city","cat","deal","flt","reset","tab","more","rsend","at","ac","blk","dads","atog","adel","adis","svcfg","backup"];
+async function act(a,v,e){S.err=S.toast="";if(LONG.includes(a)){S.busy=1;R()}
+ try{await run(a,v,e)}catch(x){S.err=errMsg(x)}S.busy=0;R()}
+function clr(){["price","area","rm","hood","desc","pd","pt","pg","cp","wa","pc","title","cd","yr"].forEach(k=>delete S.f[k]);S.imgs=[];S.pin=null}
+async function run(a,v,e){const f=S.f,need=()=>{if(!S.me){S.auth="login";throw{msg:t("needlogin")}}};
+ if(a=="lang")S.lang=S.lang=="ar"?"en":"ar";
+ else if(a=="tab"){S.em=0;S.lb=null;S.det=null;S.rp=0;if((v=="post"||v=="acc")&&!S.me){S.auth="login";S.next=v}else{S.scr=v;if(v=="acc")await loadMine();if(v=="post")clr();if(v=="home")await load();if(v=="admin"){S.at="ov";S.ac=-1;await loadAdmin()}}}
+ else if(a=="cancel")S.auth=null;
+ else if(a=="gologin")S.auth="login";else if(a=="goreg")S.auth="reg";else if(a=="goforgot")S.auth="forgot";
+ else if(a=="ty")S.ty=v;
+ else if(a=="login"){const ph=norm(f.ph||"");if(ph.length<10||!f.pw)throw{msg:t("bad2")};await signIn(ph,f.pw);await me();S.auth=null;S.scr=S.next||"post";if(S.scr=="acc")await loadMine();f.pw=""}
+ else if(a=="reg"){const ph=norm(f.ph||"");if(ph.length<10||(S.ty=="office"&&!(f.on||"").trim()))throw{msg:t("bad")};if((f.pw||"").length<6)throw{msg:t("bad3")};
+  await signUp(ph,f.pw,S.ty=="office"?f.on.trim():ph,S.ty);await me();S.auth=null;S.scr=S.next||"post";f.pw=""}
+ else if(a=="out")out();
+ else if(a=="cat"){S.cat=v;S.deal="all";await load()}
+ else if(a=="deal"){S.deal=v;await load()}
+ else if(a=="city"){f.fg=v;await load()}
+ else if(a=="flt")await load();
+ else if(a=="reset"){["fg","fq","fr","fc","famin","fpmin","fpmax"].forEach(k=>delete f[k]);await load()}
+ else if(a=="fo")S.fo=!S.fo;
+ else if(a=="more")await load(1);
+ else if(a=="lb"){const x=S.ads.concat(S.mine).find(z=>z.id==v);if(x&&x.imgs.length)S.lb={u:x.imgs,i:x.i||0}}
+ else if(a=="lbn")S.lb.i=(S.lb.i+1)%S.lb.u.length;
+ else if(a=="lbp")S.lb.i=(S.lb.i+S.lb.u.length-1)%S.lb.u.length;
+ else if(a=="lbx")S.lb=null;
+ else if(a=="nimg"){const x=S.ads.concat(S.mine).find(z=>z.id==v);if(x)x.i=((x.i||0)+1)%x.imgs.length}
+ else if(a=="rmimg")S.imgs.splice(+v,1);
+ else if(a=="open")await openAd(+v);
+ else if(a=="dclose"){S.det=null;S.rp=0;S.rs=1;try{if(history.state&&history.state.d)history.back();else history.replaceState(null,"",location.pathname+location.search)}catch(e){}}
+ else if(a=="rpt"){S.next=S.scr;need();S.rp=1;delete f.rr;delete f.rnote}
+ else if(a=="rpx")S.rp=0;
+ else if(a=="rr")f.rr=v;
+ else if(a=="rsend"){need();if(!f.rr)throw{msg:t("rpick")};await sendReport(S.det.id,f.rr,(f.rnote||"").trim());S.rp=0;delete f.rr;delete f.rnote;S.toast=t("reported")}
+ else if(a=="lbi")S.lb={u:S.det.imgs,i:+v};
+ else if(a=="share"){const url=location.href.split("#")[0]+"#ad-"+S.det.id;if(navigator.share){try{await navigator.share({title:S.det.title||"",url})}catch(e){}}else{try{await navigator.clipboard.writeText(url);S.toast=t("copied")}catch(e){S.toast=url}}}
+ else if(a=="pub"){need();const c=CATS[f.pc||0];if(c!="re"&&!(f.title||"").trim())throw{msg:t("needt")};if(!(+f.price>0))throw{msg:t("needp")};
+  const paths=await Promise.all(S.imgs.map(upImg));await api("/rest/v1/ads",{m:"POST",h:{Prefer:"return=minimal"},b:JSON.stringify(Object.assign({owner:S.me.id},body(paths)))});
+  clr();S.scr="acc";await loadMine();S.toast=t("posted")}
+ else if(a=="edit"){const x=S.mine.find(z=>z.id==v);if(x){Object.assign(f,{pc:CATS.indexOf(cat(x)),title:x.title||"",cd:x.cond=="new"?1:0,yr:x.year||"",pd:DL.indexOf(x.deal),pt:PT.indexOf(x.pt),pg:x.gov,hood:x.hood||"",rm:x.rooms||"",area:x.area||"",price:x.price,cp:x.ph,wa:x.wa?0:1,desc:x.desc||""});S.imgs=x.imgs.slice();S.pin=x.lat!=null?{lat:x.lat,lng:x.lng}:null;S.em=x.id}}
+ else if(a=="edback"){S.em=0;clr()}
+ else if(a=="save"){const c=CATS[f.pc||0];if(c!="re"&&!(f.title||"").trim())throw{msg:t("needt")};if(!(+f.price>0))throw{msg:t("needp")};
+  const paths=await Promise.all(S.imgs.map(upImg));const old=S.mine.find(z=>z.id==S.em);await api("/rest/v1/ads?id=eq."+S.em,{m:"PATCH",h:{Prefer:"return=minimal"},b:JSON.stringify(body(paths))});const keepP=new Set(paths);await rmImgs((old?old.paths:[]).filter(p=>!keepP.has(p)));S.em=0;clr();await loadMine();S.toast=t("saved")}
+ else if(a=="tog"||a=="done"||a=="reopen"){const x=S.mine.find(z=>z.id==v);if(x){const st=a=="tog"?(x.off?"active":"paused"):a=="done"?"done":"active";await api("/rest/v1/ads?id=eq."+v,{m:"PATCH",h:{Prefer:"return=minimal"},b:JSON.stringify({status:st})});await loadMine();if(a=="done")S.toast=t("donen")}}
+ else if(a=="del"){const x=S.mine.find(z=>z.id==v);await api("/rest/v1/ads?id=eq."+v,{m:"DELETE",h:{Prefer:"return=minimal"}});await rmImgs(x?x.paths:[]);await loadMine()}
+ else if(a=="at"){S.at=v;S.ac=-1;await loadAdmin()}
+ else if(a=="ac"){S.ac=+v;await loadAdmin()}
+ else if(a=="blk"){const u=(S.adm.users||[]).find(x=>x.id==v);await api("/rest/v1/profiles?id=eq."+v,{m:"PATCH",h:{Prefer:"return=minimal"},b:JSON.stringify({blocked:!(u&&u.blocked)})});await loadAdmin()}
+ else if(a=="dads"){const rows=await api("/rest/v1/ads?select=images&owner=eq."+v);await rmImgs([].concat(...rows.map(r=>r.images||[])));await api("/rest/v1/ads?owner=eq."+v,{m:"DELETE",h:{Prefer:"return=minimal"}});await loadAdmin()}
+ else if(a=="atog"){const x=(S.adm.list||[]).find(z=>z.id==v);await api("/rest/v1/ads?id=eq."+v,{m:"PATCH",h:{Prefer:"return=minimal"},b:JSON.stringify({status:x&&x.off?"active":"paused"})});await loadAdmin()}
+ else if(a=="adel"){const x=(S.adm.list||[]).find(z=>z.id==v);await api("/rest/v1/ads?id=eq."+v,{m:"DELETE",h:{Prefer:"return=minimal"}});await rmImgs(x?x.paths:[]);await loadAdmin()}
+ else if(a=="adis"){await api("/rest/v1/rpc/admin_clear_reports",{m:"POST",b:JSON.stringify({p_ad:+v})});await loadAdmin()}
+ else if(a=="svcfg"){const up=(k,val)=>api("/rest/v1/settings?key=eq."+k,{m:"PATCH",h:{Prefer:"return=minimal"},b:JSON.stringify({value:val})});await up("announcement",f.ann!=null?f.ann:S.cfg.ann);if(+f.lim>0)await up("daily_limit",+f.lim);const pr={};[3,7,14].forEach(d=>{pr[d]=+f["p"+d]>0?+f["p"+d]:(S.cfg.prices||{})[d]});await up("promo_prices",pr);await cfg();S.toast=t("saved")}
+ else if(a=="backup"){const D={};for(const tb of["profiles","ads","reports","payments","settings"])D[tb]=await allRows("/rest/v1/"+tb+"?select=*&order="+(tb=="settings"?"key":"id"));
+  const b=new Blob([JSON.stringify(D,null,1)],{type:"application/json"}),u=URL.createObjectURL(b),el=document.createElement("a");el.href=u;el.download="backup-"+new Date().toISOString().slice(0,10)+".json";document.body.appendChild(el);el.click();el.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);S.toast=t("backupok")+" ("+Object.values(D).reduce((q,x)=>q+x.length,0)+")"}}
+document.addEventListener("click",e=>{if(e.target.closest("a"))return;const b=e.target.closest("[data-a]");if(b)act(b.dataset.a,b.dataset.v,e)});
+document.addEventListener("input",e=>{if(e.target.id)S.f[e.target.id]=e.target.value});
+document.addEventListener("change",e=>{if(e.target.id=="pics")addPics(e.target.files);else if(e.target.dataset.rf)act("flt")});
+async function boot(){S.busy=1;if(SES){try{S.me=JSON.parse(localStorage.getItem("prof")||"null")}catch(e){}}R();try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+ try{if(await ensure()){try{await me()}catch(x){if(x&&x.msg=="account_blocked")throw x}}await Promise.all([load(),cfg()]);const m=/^#ad-(\d+)$/.exec(location.hash||"");if(m)await openAd(+m[1],1)}catch(x){S.err=errMsg(x)}S.busy=0;R()}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState=="visible")revive()});
+if(window.addEventListener){window.addEventListener("online",revive);window.addEventListener("popstate",()=>{if(S.det||S.lb){S.det=null;S.lb=null;S.rp=0;S.rs=1;R()}})}
+boot();
+</script>
+</body>
+</html>
