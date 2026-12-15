@@ -1,0 +1,38 @@
+{
+ "name": "لكيته – بيع واشتر في العراق",
+ "short_name": "لكيته",
+ "description": "بيع واشتر العقارات والسيارات والموبايلات وكل شيء في العراق بدون عمولة",
+ "lang": "ar",
+ "dir": "rtl",
+ "id": "./",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#eef3ee",
+ "theme_color": "#2f7d5b",
+ "categories": [
+  "shopping",
+  "lifestyle"
+ ],
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
